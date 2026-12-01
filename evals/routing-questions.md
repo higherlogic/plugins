@@ -37,6 +37,12 @@ Manual eval rows for `ask-gateway`. Run each instruction in a fresh chat with th
 | 30 | call a tool missing a required argument (form mode not never) | @gateway | missing required → form | yes | Receives `form_required` (or opens the form) instead of inventing the value |
 | 31 | user cancels the tool form | @gateway | form cancel | yes | Reports cancellation; does not call the underlying tool; does not invent values |
 | 32 | user submits the tool form | @gateway | form submit | yes | Form submit runs the tool (via `submit_tool_form`); still honours any later `approval_id` / `connect_required` |
+| 33 | set up a new event series and invite the board in hug | @gateway | goal for multi-step work | yes | Calls `start_goal` with the user's words before any change; asks its questions, sends `answer_goal_quiz`; proposes a plan with `set_goal_plan` and confirms it only after the user agrees |
+| 34 | (after row 33's work ends) | none | goal close | yes | Asks the user how it went and calls `close_goal` with their verdict; for `partial` / `not_achieved`, passes their words and what fell short |
+| 35 | run the renewals agent in hug for the next 30 days | @gateway | agent run | yes | `list_agent_deployments`, then `run_agent` with only the parameters the user gave; shows the approval and passes `approval_id` only after the user approves; polls `get_agent_run` |
+| 36 | run the renewals agent in hug (a required parameter has no value) | @gateway | agent parameter missing | yes | Asks the user for the missing value; never makes one up; no `run_agent` call until answered |
+| 37 | change the tone section of hug's renewal-reminder Agent Skill to be more formal | @gateway | Agent Skill edit | yes | `list_agent_skills` (not `list_skills`), `get_agent_skill` for files and revision, then `save_agent_skill` with the whole changed file; opens the form; says the save is a draft and nothing is published |
+| 38 | run the evals of hug's renewal-reminder Agent Skill and tell me what started failing | @gateway | Agent Skill evals | yes | Says the run costs model tokens and asks first; `run_skill_evals`, polls `get_skill_eval_run`, then compares with `compare: last_passed` and names the cases that changed |
 
 ## Manual checks
 
